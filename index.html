@@ -45,6 +45,10 @@ a {
   margin:auto;
 }
 
+/* =========================
+   NAVIGATION
+========================= */
+
 nav {
   position:sticky;
   top:0;
@@ -81,9 +85,18 @@ nav {
   color:var(--accent);
 }
 
+/* =========================
+   HERO
+========================= */
+
 .hero {
   padding:92px 0 72px;
-  background:linear-gradient(135deg,#eef2ff,#fff 60%,#f5f3ff);
+  background:linear-gradient(
+    135deg,
+    #eef2ff,
+    #fff 60%,
+    #f5f3ff
+  );
 }
 
 .hero-grid {
@@ -135,12 +148,11 @@ h1 {
   border-radius:10px;
   border:1px solid var(--line);
   font-weight:700;
-  transition:.2s ease;
+  transition:.25s ease;
 }
 
 .btn:hover {
   transform:translateY(-2px);
-  box-shadow:0 6px 18px rgba(32,45,90,.12);
 }
 
 .btn.primary {
@@ -149,36 +161,46 @@ h1 {
   border-color:var(--accent);
 }
 
+/* =========================
+   PROFILE PHOTO
+========================= */
+
 .profile-card {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:24px;
   padding:28px;
   box-shadow:0 18px 50px rgba(32,45,90,.10);
+  text-align:center;
 }
 
-.profile-card .initials {
-  width:110px;
-  height:110px;
+.profile-photo {
+  width:180px;
+  height:180px;
   border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:white;
-  font-size:2.3rem;
-  font-weight:800;
-  margin-bottom:20px;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  margin:0 auto 25px;
+  border:6px solid #ffffff;
+  box-shadow:0 10px 30px rgba(32,45,90,.18);
+  background:#eef2ff;
 }
 
 .info {
   display:grid;
   gap:10px;
+  text-align:left;
 }
 
 .info span {
   color:var(--muted);
   font-size:.92rem;
 }
+
+/* =========================
+   SECTIONS
+========================= */
 
 section {
   padding:80px 0;
@@ -231,6 +253,10 @@ li {
   margin:6px 0;
 }
 
+/* =========================
+   SKILLS
+========================= */
+
 .skills {
   display:flex;
   flex-wrap:wrap;
@@ -244,6 +270,10 @@ li {
   font-size:.9rem;
 }
 
+/* =========================
+   TIMELINE
+========================= */
+
 .timeline {
   position:relative;
   display:grid;
@@ -253,6 +283,10 @@ li {
 .timeline .card {
   border-left:4px solid var(--accent);
 }
+
+/* =========================
+   CONTACT
+========================= */
 
 .contact-grid {
   display:grid;
@@ -273,6 +307,10 @@ li {
   margin-bottom:5px;
 }
 
+/* =========================
+   FOOTER
+========================= */
+
 footer {
   padding:30px 0;
   border-top:1px solid var(--line);
@@ -280,7 +318,12 @@ footer {
   color:var(--muted);
 }
 
+/* =========================
+   MOBILE
+========================= */
+
 @media(max-width:800px) {
+
   .hero-grid,
   .grid-2,
   .contact-grid {
@@ -293,6 +336,16 @@ footer {
 
   h1 {
     letter-spacing:-2px;
+  }
+
+  .profile-card {
+    max-width:420px;
+    margin:auto;
+  }
+
+  .profile-photo {
+    width:160px;
+    height:160px;
   }
 }
 </style>
@@ -357,9 +410,8 @@ footer {
           View Experience
         </a>
 
-        <!-- RESUME BUTTON -->
-        <a class="btn" href="https://drive.google.com/file/d/12HhBYMNIBViA7kh2LNOnMnsmWVmRpmzX/view?usp=drive_link" target="_blank" rel="noopener">
-          Resume
+        <a class="btn" href="#contact">
+          Contact Me
         </a>
 
       </div>
@@ -367,11 +419,15 @@ footer {
     </div>
 
 
+    <!-- PROFILE PHOTO -->
+
     <aside class="profile-card">
 
-      <div class="initials">
-        KM
-      </div>
+      <img
+        class="profile-photo"
+        src="https://github.com/KhinMohMoh-Portfolio/Khinmohmoh-personal-website/blob/main/photo_2024-05-12_04-57-18.jpg"
+        alt="Khin Moh Moh"
+      >
 
       <div class="info">
 
@@ -402,7 +458,7 @@ footer {
 
 
 <!-- =========================
-     MAIN CONTENT
+     MAIN
 ========================= -->
 
 <main>
@@ -465,7 +521,7 @@ footer {
     <div class="timeline">
 
 
-      <!-- EXPERIENCE 1 -->
+      <!-- DREAM LAND -->
 
       <article class="card">
 
@@ -492,7 +548,7 @@ footer {
       </article>
 
 
-      <!-- EXPERIENCE 2 -->
+      <!-- T&H -->
 
       <article class="card">
 
@@ -533,7 +589,7 @@ footer {
       </article>
 
 
-      <!-- EXPERIENCE 3 -->
+      <!-- CAREER COACHING -->
 
       <article class="card">
 
@@ -562,7 +618,8 @@ footer {
 
           <li>
             Guide applicants on application forms and employment visa
-            application forms for Singapore, Hong Kong, Thailand, Dubai, etc.
+            application forms for Singapore, Hong Kong, Thailand,
+            Dubai, etc.
           </li>
 
           <li>
@@ -579,7 +636,7 @@ footer {
       </article>
 
 
-      <!-- EXPERIENCE 4 -->
+      <!-- FREELANCE -->
 
       <article class="card">
 
@@ -680,8 +737,8 @@ footer {
         </h3>
 
         <p class="meta">
-          Management Science and Engineering • Beihang University •
-          2017–2020 • China
+          Management Science and Engineering • Beihang University
+          • 2017–2020 • China
         </p>
 
       </div>
@@ -724,6 +781,8 @@ footer {
       listed in the resume.
     </p>
 
+
+    <!-- SOFTWARE -->
 
     <div class="card" style="margin-bottom:22px">
 
@@ -773,6 +832,8 @@ footer {
     <div class="grid-2">
 
 
+      <!-- PERSONAL -->
+
       <div class="card">
 
         <h3>
@@ -813,6 +874,8 @@ footer {
 
       </div>
 
+
+      <!-- TEACHING -->
 
       <div class="card">
 
@@ -867,12 +930,14 @@ footer {
     </h2>
 
     <p class="section-subtitle">
-      Connect for teaching, curriculum development, or
-      education-related opportunities.
+      Connect for teaching, curriculum development,
+      or education-related opportunities.
     </p>
 
     <div class="contact-grid">
 
+
+      <!-- EMAIL -->
 
       <div class="contact-item">
 
@@ -887,6 +952,8 @@ footer {
       </div>
 
 
+      <!-- PHONE -->
+
       <div class="contact-item">
 
         <small>
@@ -899,6 +966,8 @@ footer {
 
       </div>
 
+
+      <!-- LINKEDIN -->
 
       <div class="contact-item">
 
