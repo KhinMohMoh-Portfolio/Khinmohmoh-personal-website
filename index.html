@@ -1,32 +1,1015 @@
-<!-- PROFILE PHOTO -->
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Personal portfolio website and resume of Ms. Khin Moh Moh, Teacher.">
+<title>Khin Moh Moh | Teacher & Curriculum Development Coordinator</title>
 
-<aside class="profile-card">
+<style>
+:root {
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#1d2433;
+  --muted:#667085;
+  --accent:#3157d5;
+  --accent2:#6d4aff;
+  --line:#e7eaf0;
+}
 
-  <img
-    class="profile-photo"
-    src="https://raw.githubusercontent.com/KhinMohMoh-Portfolio/Khinmohmoh-personal-website/main/photo_2024-05-12_04-57-18.jpg"
-    alt="Khin Moh Moh"
-  >
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-  <div class="info">
+html {
+  scroll-behavior:smooth;
+}
 
-    <div>
-      <strong>Location</strong><br>
-      <span>Sagaing, Myanmar</span>
+body {
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.container {
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:70px;
+}
+
+.logo {
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.navlinks {
+  display:flex;
+  gap:22px;
+  list-style:none;
+}
+
+.navlinks a {
+  font-size:.95rem;
+  color:var(--muted);
+}
+
+.navlinks a:hover {
+  color:var(--accent);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  padding:92px 0 72px;
+  background:linear-gradient(
+    135deg,
+    #eef2ff,
+    #fff 60%,
+    #f5f3ff
+  );
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.4fr .8fr;
+  gap:50px;
+  align-items:center;
+}
+
+.badge {
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:999px;
+  background:#e8edff;
+  color:var(--accent);
+  font-weight:700;
+  font-size:.85rem;
+  margin-bottom:18px;
+}
+
+h1 {
+  font-size:clamp(2.7rem,7vw,5.2rem);
+  line-height:1.02;
+  letter-spacing:-3px;
+  margin-bottom:18px;
+}
+
+.hero h2 {
+  font-size:1.35rem;
+  color:var(--accent);
+  margin-bottom:15px;
+}
+
+.lead {
+  font-size:1.1rem;
+  color:var(--muted);
+  max-width:720px;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.btn {
+  padding:12px 18px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  font-weight:700;
+  transition:.25s ease;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+}
+
+.btn.primary {
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+/* =========================
+   PROFILE PHOTO
+========================= */
+
+.profile-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 18px 50px rgba(32,45,90,.10);
+  text-align:center;
+}
+
+.profile-photo {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  margin:0 auto 25px;
+  border:6px solid #ffffff;
+  box-shadow:0 10px 30px rgba(32,45,90,.18);
+  background:#eef2ff;
+}
+
+.info {
+  display:grid;
+  gap:10px;
+  text-align:left;
+}
+
+.info span {
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+  padding:80px 0;
+}
+
+.section-title {
+  font-size:2.1rem;
+  margin-bottom:10px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  margin-bottom:32px;
+}
+
+.grid-2 {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 8px 28px rgba(16,24,40,.05);
+}
+
+.card h3 {
+  margin-bottom:8px;
+}
+
+.card h4 {
+  color:var(--accent);
+  margin-bottom:6px;
+}
+
+.meta {
+  font-size:.9rem;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+
+ul {
+  padding-left:20px;
+}
+
+li {
+  margin:6px 0;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.skill {
+  padding:9px 13px;
+  background:#f0f2f7;
+  border-radius:999px;
+  font-size:.9rem;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline {
+  position:relative;
+  display:grid;
+  gap:20px;
+}
+
+.timeline .card {
+  border-left:4px solid var(--accent);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.contact-item {
+  background:var(--card);
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+
+.contact-item small {
+  display:block;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  padding:30px 0;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--muted);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px) {
+
+  .hero-grid,
+  .grid-2,
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .navlinks {
+    display:none;
+  }
+
+  h1 {
+    letter-spacing:-2px;
+  }
+
+  .profile-card {
+    max-width:420px;
+    margin:auto;
+  }
+
+  .profile-photo {
+    width:160px;
+    height:160px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+  <div class="container navbar">
+
+    <div class="logo">
+      Khin Moh Moh
     </div>
 
-    <div>
-      <strong>Availability</strong><br>
-      <span>Immediately</span>
-    </div>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<header class="hero">
+
+  <div class="container hero-grid">
 
     <div>
-      <strong>Languages</strong><br>
-      <span>
-        English (Intermediate) • Burmese (Native)
+
+      <span class="badge">
+        TEACHER • EDUCATOR • CURRICULUM DEVELOPMENT
       </span>
+
+      <h1>
+        Ms. Khin Moh Moh
+      </h1>
+
+      <h2>
+        Teacher
+      </h2>
+
+      <p class="lead">
+        With over 12 years of teaching experience, plus career coaching,
+        curriculum development, Mathematics and Physics teaching, and
+        educational content development experience.
+      </p>
+
+      <div class="buttons">
+
+        <a class="btn primary" href="#experience">
+          View Experience
+        </a>
+
+        <a class="btn" href="#contact">
+          Contact Me
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         PROFILE PHOTO
+    ========================= -->
+
+    <aside class="profile-card">
+
+      <img
+        class="profile-photo"
+        src="https://raw.githubusercontent.com/KhinMohMoh-Portfolio/Khinmohmoh-personal-website/main/photo_2024-05-12_04-57-18.jpg"
+        alt="Khin Moh Moh"
+      >
+
+      <div class="info">
+
+        <div>
+          <strong>Location</strong><br>
+          <span>Sagaing, Myanmar</span>
+        </div>
+
+        <div>
+          <strong>Availability</strong><br>
+          <span>Immediately</span>
+        </div>
+
+        <div>
+          <strong>Languages</strong><br>
+          <span>
+            English (Intermediate) • Burmese (Native)
+          </span>
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Professional Profile
+    </h2>
+
+    <p class="section-subtitle">
+      A teaching and education-focused professional profile.
+    </p>
+
+    <div class="card">
+
+      <p>
+        With over 12 years of experience as teacher in teaching.
+        In addition to Job hunting skills, in-house Career coaching
+        center were also delivered for one and half years.
+        Moreover, worked as part time teacher in private primary
+        and secondary school (Especially Maths and Physics).
+        Also worked as curriculum development coordinator in
+        T & H Maths Centre, teaching Grade 2 to Grade 6 and
+        checking/modifying video lessons for Grade 7 to 9.
+        Currently teaching Cambridge Maths Grade 7 and 8 as a
+        part time teacher in Dream Land International School.
+      </p>
+
     </div>
 
   </div>
 
-</aside>
+</section>
+
+
+<!-- =========================
+     EXPERIENCE
+========================= -->
+
+<section id="experience">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Professional Experience
+    </h2>
+
+    <p class="section-subtitle">
+      Teaching, curriculum development, and career coaching experience.
+    </p>
+
+    <div class="timeline">
+
+
+      <!-- DREAM LAND -->
+
+      <article class="card">
+
+        <h3>
+          Secondary Teacher
+        </h3>
+
+        <div class="meta">
+          Dream Land International School • Yangon, Myanmar • Present
+        </div>
+
+        <ul>
+
+          <li>
+            Teach Cambridge Maths Grade 7 and 8.
+          </li>
+
+          <li>
+            Draw the lesson plan.
+          </li>
+
+        </ul>
+
+      </article>
+
+
+      <!-- T&H -->
+
+      <article class="card">
+
+        <h3>
+          Curriculum Development Coordinator
+        </h3>
+
+        <div class="meta">
+          T & H Maths Center • Yangon, Myanmar • July 2024 – January 2025
+        </div>
+
+        <ul>
+
+          <li>
+            Examine various education websites and learn the curriculum
+            and teaching method of each website.
+          </li>
+
+          <li>
+            Consider and focus the updated curriculum.
+          </li>
+
+          <li>
+            Create designs related to updated curriculum using Canva,
+            ChatGPT, Copilot AI and Gemini.
+          </li>
+
+          <li>
+            Develop the curriculum of Mathematics.
+          </li>
+
+          <li>
+            Teach Mathematics Grade 2 to Grade 6.
+          </li>
+
+        </ul>
+
+      </article>
+
+
+      <!-- CAREER COACHING -->
+
+      <article class="card">
+
+        <h3>
+          Mentor
+        </h3>
+
+        <div class="meta">
+          Career Coaching Center • Mandalay, Myanmar • December 2022 – May 2024
+        </div>
+
+        <ul>
+
+          <li>
+            Guide applicants on how to write resumes and cover letters.
+          </li>
+
+          <li>
+            Supervise applicants on how to search for jobs from job
+            websites in different countries.
+          </li>
+
+          <li>
+            Guide applicants on how to search for and send emails correctly.
+          </li>
+
+          <li>
+            Guide applicants on application forms and employment visa
+            application forms for Singapore, Hong Kong, Thailand,
+            Dubai, etc.
+          </li>
+
+          <li>
+            Update lectures and PowerPoint materials for job-hunting techniques.
+          </li>
+
+          <li>
+            Provide support and guidance to applicants facing problems
+            in the job-hunting process or personal challenges.
+          </li>
+
+        </ul>
+
+      </article>
+
+
+      <!-- FREELANCE -->
+
+      <article class="card">
+
+        <h3>
+          Freelance Teacher
+        </h3>
+
+        <div class="meta">
+          Secondary Level Mathematics & Physics
+        </div>
+
+        <ul>
+
+          <li>
+            Teach new curriculum Mathematics, Physics and English.
+          </li>
+
+          <li>
+            Teach IS course, Primary Year 4, 5, 6 Mathematics and
+            Secondary Year 7 Physics.
+          </li>
+
+          <li>
+            Deliver interactive and dynamic lessons that are engaging
+            and enjoyable for secondary-level children.
+          </li>
+
+          <li>
+            Control regular classes and enrichment sessions.
+          </li>
+
+          <li>
+            Utilize appropriate teaching techniques and strategies
+            for effective comprehension and skill development.
+          </li>
+
+          <li>
+            Create a nurturing and supportive learning environment
+            that encourages children's confidence and participation.
+          </li>
+
+        </ul>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     EDUCATION
+========================= -->
+
+<section id="education">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Education
+    </h2>
+
+    <div class="grid-2">
+
+
+      <div class="card">
+
+        <h3>
+          Master of Engineering (Electronics)
+        </h3>
+
+        <p class="meta">
+          Mandalay Technological University • 2011 • Myanmar
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>
+          Bachelor of Engineering (Electronics)
+        </h3>
+
+        <p class="meta">
+          Technological University (Monywa) • Myanmar
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>
+          PhD Thesis
+        </h3>
+
+        <p class="meta">
+          Management Science and Engineering • Beihang University
+          • 2017–2020 • China
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>
+          Professional Diploma
+        </h3>
+
+        <p class="meta">
+          Network Engineering Course
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Skills & Tools
+    </h2>
+
+    <p class="section-subtitle">
+      Software, teaching, communication, and professional skills
+      listed in the resume.
+    </p>
+
+
+    <!-- SOFTWARE -->
+
+    <div class="card" style="margin-bottom:22px">
+
+      <h3>
+        Software Skills
+      </h3>
+
+      <div class="skills" style="margin-top:15px">
+
+        <span class="skill">
+          Microsoft Word
+        </span>
+
+        <span class="skill">
+          PowerPoint
+        </span>
+
+        <span class="skill">
+          Excel
+        </span>
+
+        <span class="skill">
+          Copilot AI
+        </span>
+
+        <span class="skill">
+          ChatGPT AI
+        </span>
+
+        <span class="skill">
+          Gemini AI
+        </span>
+
+        <span class="skill">
+          Kahoot
+        </span>
+
+        <span class="skill">
+          Canva
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="grid-2">
+
+
+      <!-- PERSONAL -->
+
+      <div class="card">
+
+        <h3>
+          Personal Skills
+        </h3>
+
+        <div class="skills" style="margin-top:15px">
+
+          <span class="skill">
+            Interpersonal Skill
+          </span>
+
+          <span class="skill">
+            Critical Thinking
+          </span>
+
+          <span class="skill">
+            Fast Learner
+          </span>
+
+          <span class="skill">
+            Hardworking
+          </span>
+
+          <span class="skill">
+            Detail Oriented
+          </span>
+
+          <span class="skill">
+            Positive Thinking
+          </span>
+
+          <span class="skill">
+            Work Under Pressure
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- TEACHING -->
+
+      <div class="card">
+
+        <h3>
+          Teaching & Professional
+        </h3>
+
+        <div class="skills" style="margin-top:15px">
+
+          <span class="skill">
+            Teaching Method
+          </span>
+
+          <span class="skill">
+            Student Evaluation
+          </span>
+
+          <span class="skill">
+            ECCD (Early)
+          </span>
+
+          <span class="skill">
+            Curriculum Development
+          </span>
+
+          <span class="skill">
+            Career Coaching
+          </span>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Contact
+    </h2>
+
+    <p class="section-subtitle">
+      Connect for teaching, curriculum development,
+      or education-related opportunities.
+    </p>
+
+    <div class="contact-grid">
+
+
+      <!-- EMAIL -->
+
+      <div class="contact-item">
+
+        <small>
+          Email
+        </small>
+
+        <a href="mailto:Khinmohmoh.mtu@gmail.com">
+          Khinmohmoh.mtu@gmail.com
+        </a>
+
+      </div>
+
+
+      <!-- PHONE -->
+
+      <div class="contact-item">
+
+        <small>
+          WhatsApp / Phone
+        </small>
+
+        <a href="tel:09796325786">
+          09796325786
+        </a>
+
+      </div>
+
+
+      <!-- LINKEDIN -->
+
+      <div class="contact-item">
+
+        <small>
+          LinkedIn
+        </small>
+
+        <a
+          href="https://www.linkedin.com/in/khin-moh-578a5225a"
+          target="_blank"
+          rel="noopener"
+        >
+          linkedin.com/in/khin-moh-578a5225a
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="container">
+    © 2026 Khin Moh Moh • Personal Resume Website
+  </div>
+
+</footer>
+
+
+</body>
+</html>
+```
